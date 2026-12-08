@@ -36,6 +36,8 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -43,8 +45,17 @@
       color: var(--ink);
       font-family: var(--display);
       overflow-x: hidden;
+      max-width: 100%;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-inner > *,
+    .work-split > *,
+    .edu-grid > *,
+    .contact-grid > *,
+    .swiss-matrix > * {
+      min-width: 0;
     }
 
     body.drawer-open {
@@ -627,6 +638,10 @@
       justify-content: space-between;
     }
 
+    .stage-mobile-close {
+      display: none;
+    }
+
     .stage-panel {
       display: none;
       flex: 1;
@@ -689,6 +704,7 @@
       padding: 16px;
       font: 400 0.76rem/1.65 var(--mono);
       color: #e4e4e7;
+      max-width: 100%;
       overflow-x: auto;
     }
 
@@ -1121,7 +1137,42 @@
       }
 
       .work-stage-wrap {
-        position: static;
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 550;
+        background: rgba(5, 5, 7, 0.82);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 16px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .work-stage-wrap.mobile-open {
+        display: flex;
+      }
+
+      .work-stage-wrap .work-stage {
+        width: min(560px, 100%);
+        max-height: 85vh;
+        overflow-y: auto;
+        min-height: auto;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      }
+
+      .stage-mobile-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-end;
+        margin-bottom: 12px;
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        font: 600 0.68rem var(--mono);
+        text-transform: uppercase;
+        color: var(--ink);
       }
 
       .swiss-matrix {
@@ -1146,6 +1197,23 @@
     }
 
     @media (max-width: 640px) {
+      .hero-title {
+        font-size: clamp(2.4rem, 11.5vw, 3.6rem);
+      }
+
+      .band-title {
+        font-size: clamp(1.9rem, 9vw, 2.8rem);
+      }
+
+      .contact-title {
+        font-size: clamp(2.1rem, 10vw, 3.2rem);
+      }
+
+      .stage-code {
+        font-size: 0.66rem;
+        padding: 12px;
+      }
+
       .swiss-matrix,
       .ledger-row {
         grid-template-columns: 1fr;
@@ -1349,9 +1417,10 @@
           </article>
         </div>
 
-        <!-- STICKY STAGE -->
-        <div class="work-stage-wrap">
+        <!-- STICKY STAGE (POPUP ON MOBILE <=980PX) -->
+        <div class="work-stage-wrap" id="work-stage-wrap">
           <div class="work-stage">
+            <button class="stage-mobile-close" id="stage-mobile-close" type="button">Close ✕</button>
             <!-- STAGE 1: ECOM -->
             <div class="stage-panel active" data-stage="ecom">
               <div class="stage-head">
@@ -1773,18 +1842,41 @@
     }
     drawNeural();
 
-    // Split-Screen Work Index -> Sticky Stage sync
+    // Split-Screen Work Index -> Sticky Stage sync (Popup on mobile <= 980px)
     const workRows = document.querySelectorAll('.work-row');
     const stagePanels = document.querySelectorAll('.stage-panel');
+    const workStageWrap = document.getElementById('work-stage-wrap');
+    const stageMobileClose = document.getElementById('stage-mobile-close');
+
     function activateProject(key) {
       workRows.forEach(r => r.classList.toggle('active', r.dataset.project === key));
       stagePanels.forEach(s => s.classList.toggle('active', s.dataset.stage === key));
     }
+
+    function closeMobileStage() {
+      workStageWrap.classList.remove('mobile-open');
+      document.body.classList.remove('drawer-open');
+    }
+
     workRows.forEach(row => {
       row.addEventListener('click', () => {
         playTick(560);
         activateProject(row.dataset.project);
+        if (window.innerWidth <= 980) {
+          workStageWrap.classList.add('mobile-open');
+          document.body.classList.add('drawer-open');
+        }
       });
+    });
+
+    document.querySelectorAll('.work-row .mini-btn').forEach(btn => {
+      btn.addEventListener('click', e => e.stopPropagation());
+    });
+
+    stageMobileClose.addEventListener('click', closeMobileStage);
+    workStageWrap.addEventListener('click', e => { if (e.target === workStageWrap) closeMobileStage(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && workStageWrap.classList.contains('mobile-open')) closeMobileStage();
     });
 
     // Stage subtabs
