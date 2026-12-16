@@ -50,11 +50,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .hero-inner > *,
-    .work-split > *,
-    .edu-grid > *,
-    .contact-grid > *,
-    .swiss-matrix > * {
+    .hero-inner>*,
+    .work-split>*,
+    .edu-grid>*,
+    .contact-grid>*,
+    .swiss-matrix>* {
       min-width: 0;
     }
 
@@ -288,9 +288,11 @@
       0% {
         box-shadow: 0 0 0 0 rgba(255, 59, 29, 0.55);
       }
+
       70% {
         box-shadow: 0 0 0 10px rgba(255, 59, 29, 0);
       }
+
       100% {
         box-shadow: 0 0 0 0 rgba(255, 59, 29, 0);
       }
@@ -652,6 +654,7 @@
         opacity: 0;
         transform: translateY(8px);
       }
+
       to {
         opacity: 1;
         transform: none;
@@ -1009,6 +1012,7 @@
         transform: translateX(40px);
         opacity: 0;
       }
+
       to {
         transform: none;
         opacity: 1;
@@ -1281,8 +1285,8 @@
           </p>
           <div class="hero-cta-row">
             <a class="pill-cta primary" href="#work" data-cursor="EXPLORE">Explore Selected Work →</a>
-            <button class="pill-cta outline" type="button" data-copy="rohitvaddepalli@gmail.com"
-              data-cursor="COPY">Copy Email ⎘</button>
+            <button class="pill-cta outline" type="button" data-copy="rohitvaddepalli@gmail.com" data-cursor="COPY">Copy
+              Email ⎘</button>
           </div>
         </div>
 
@@ -1369,7 +1373,7 @@
             </div>
             <div class="work-row-actions">
               <button class="mini-btn" type="button" data-drawer="rag" data-cursor="READ">Case Study ↗</button>
-              <a class="mini-btn" href="https://github.com/rohitvaddepalli" target="_blank" rel="noreferrer"
+              <a class="mini-btn" href="https://github.com/rohitvaddepalli/RAG-PDF-AI" target="_blank" rel="noreferrer"
                 data-cursor="GITHUB">GitHub ↗</a>
             </div>
           </article>
@@ -1381,7 +1385,8 @@
             </div>
             <h3 class="work-name">Vision &amp; Conversational AI Suite</h3>
             <p class="work-summary">Three applied AI systems built during my AIMERS internship: a Gemini-powered
-              Telegram chatbot, real-time YOLOv8 traffic object detection, and a Hugging Face VQA bot in Google Colab.</p>
+              Telegram chatbot, real-time YOLOv8 traffic object detection, and a Hugging Face VQA bot in Google Colab.
+            </p>
             <div class="work-tags">
               <span class="w-tag">YOLOv8</span>
               <span class="w-tag">Gemini API</span>
@@ -1401,12 +1406,14 @@
               <div class="stage-head">
                 <span>STAGE 01 // E-COMMERCE ARCHITECTURE</span>
                 <div class="stage-subtabs">
-                  <button class="stage-subtab active" type="button" data-sub-group="ecom" data-sub="api">10 Endpoints</button>
+                  <button class="stage-subtab active" type="button" data-sub-group="ecom" data-sub="api">10
+                    Endpoints</button>
                   <button class="stage-subtab" type="button" data-sub-group="ecom" data-sub="rbac">RBAC Layer</button>
                 </div>
               </div>
               <div class="stage-subview active" data-subview-group="ecom" data-subview="api">
-                <pre class="stage-code" style="margin:0;white-space:pre;line-height:1.55;"><span class="c-blue">POST</span> /api/auth/login                          <span class="c-green"># JWT authentication</span>
+                <pre class="stage-code"
+                  style="margin:0;white-space:pre;line-height:1.55;"><span class="c-blue">POST</span> /api/auth/login                          <span class="c-green"># JWT authentication</span>
 <span class="c-accent">GET</span>  /api/products?search=&amp;category=          <span class="c-green"># filtered &amp; paginated catalog</span>
 <span class="c-blue">POST</span> /api/products                            <span class="c-green"># seller role gated</span>
 <span class="c-accent">GET</span>  /api/stores?search=&amp;category=            <span class="c-green"># active storefront directory</span>
@@ -1422,7 +1429,8 @@
                   <span class="c-green"># Role-Based Access Control (DRF)</span><br>
                   class IsSeller(BasePermission):<br>
                   &nbsp;&nbsp;def has_permission(self, req, view):<br>
-                  &nbsp;&nbsp;&nbsp;&nbsp;return req.user.is_authenticated and req.user.role == <span class="c-accent">"SELLER"</span>
+                  &nbsp;&nbsp;&nbsp;&nbsp;return req.user.is_authenticated and req.user.role == <span
+                    class="c-accent">"SELLER"</span>
                 </div>
               </div>
               <div style="font:500 0.72rem var(--mono);color:rgba(236,234,228,0.65);">
@@ -1434,24 +1442,30 @@
               <div class="stage-head">
                 <span>STAGE 02 // RAG RETRIEVAL PIPELINE</span>
                 <div class="stage-subtabs">
-                  <button class="stage-subtab active" type="button" data-sub-group="rag" data-sub="pipe">Pipeline</button>
+                  <button class="stage-subtab active" type="button" data-sub-group="rag"
+                    data-sub="pipe">Pipeline</button>
                   <button class="stage-subtab" type="button" data-sub-group="rag" data-sub="cite">Citations</button>
                 </div>
               </div>
               <div class="stage-subview active" data-subview-group="rag" data-subview="pipe">
                 <div class="stage-code">
                   1. <span class="c-blue">extract_pages</span>(pdf, max_pages=<span class="c-accent">300</span>)<br>
-                  2. <span class="c-blue">SentenceTransformer</span>(<span class="c-green">"all-MiniLM-L6-v2"</span>).encode(chunks)<br>
+                  2. <span class="c-blue">SentenceTransformer</span>(<span
+                    class="c-green">"all-MiniLM-L6-v2"</span>).encode(chunks)<br>
                   3. <span class="c-blue">cosine_similarity</span>(query_vec, doc_vecs)<br>
-                  4. <span class="c-blue">top_k_threshold</span>(k=4, min_score=0.35) → <span class="c-accent">Gemini API</span>
+                  4. <span class="c-blue">top_k_threshold</span>(k=4, min_score=0.35) → <span class="c-accent">Gemini
+                    API</span>
                 </div>
               </div>
               <div class="stage-subview" data-subview-group="rag" data-subview="cite">
                 <div class="stage-code">
                   {<br>
-                  &nbsp;&nbsp;<span class="c-blue">"question"</span>: <span class="c-green">"How are rate limits enforced per tenant?"</span>,<br>
-                  &nbsp;&nbsp;<span class="c-blue">"answer"</span>: <span class="c-green">"Token buckets reset every 60s via sliding window keys."</span>,<br>
-                  &nbsp;&nbsp;<span class="c-blue">"source_pages"</span>: [<span class="c-accent">42</span>, <span class="c-accent">43</span>],<br>
+                  &nbsp;&nbsp;<span class="c-blue">"question"</span>: <span class="c-green">"How are rate limits
+                    enforced per tenant?"</span>,<br>
+                  &nbsp;&nbsp;<span class="c-blue">"answer"</span>: <span class="c-green">"Token buckets reset every 60s
+                    via sliding window keys."</span>,<br>
+                  &nbsp;&nbsp;<span class="c-blue">"source_pages"</span>: [<span class="c-accent">42</span>, <span
+                    class="c-accent">43</span>],<br>
                   &nbsp;&nbsp;<span class="c-blue">"top_similarity"</span>: <span class="c-accent">0.84</span>,<br>
                   &nbsp;&nbsp;<span class="c-blue">"grounded"</span>: true<br>
                   }
@@ -1512,7 +1526,8 @@
           <div>
             <span class="matrix-num">02 / SERVER</span>
             <h3>Backend &amp; APIs</h3>
-            <p>RESTful architecture, authentication, RBAC permissions, stock validation, and Postman-verified API contracts.</p>
+            <p>RESTful architecture, authentication, RBAC permissions, stock validation, and Postman-verified API
+              contracts.</p>
           </div>
           <div class="work-tags">
             <span class="w-tag">Django</span><span class="w-tag">DRF</span><span class="w-tag">Flask</span><span
@@ -1523,7 +1538,8 @@
           <div>
             <span class="matrix-num">05 / INTELLIGENCE</span>
             <h3>AI, RAG &amp; Vision</h3>
-            <p>End-to-end Retrieval-Augmented Generation pipelines with local embeddings, semantic cosine search, Gemini API orchestration, and real-time YOLOv8 computer vision.</p>
+            <p>End-to-end Retrieval-Augmented Generation pipelines with local embeddings, semantic cosine search, Gemini
+              API orchestration, and real-time YOLOv8 computer vision.</p>
           </div>
           <div class="work-tags">
             <span class="w-tag">Gemini API</span><span class="w-tag">SentenceTransformers</span><span
@@ -1558,8 +1574,8 @@
             <p>Containerized workflows, API testing, version control, and cloud deployment.</p>
           </div>
           <div class="work-tags">
-            <span class="w-tag">Docker</span><span class="w-tag">AWS Cloud</span><span
-              class="w-tag">Git / GitHub</span><span class="w-tag">Postman</span><span class="w-tag">Vercel</span>
+            <span class="w-tag">Docker</span><span class="w-tag">AWS Cloud</span><span class="w-tag">Git /
+              GitHub</span><span class="w-tag">Postman</span><span class="w-tag">Vercel</span>
           </div>
         </article>
       </div>
@@ -1722,7 +1738,7 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + 0.05);
-      } catch {}
+      } catch { }
     }
     soundBtn.addEventListener('click', () => {
       soundOn = !soundOn;
@@ -1935,7 +1951,7 @@
           : target.getBoundingClientRect().top + currentScroll - headerOffset;
 
         smoothScrollTo(targetY);
-        try { history.pushState(null, '', hash); } catch {}
+        try { history.pushState(null, '', hash); } catch { }
       });
     });
 
@@ -1951,7 +1967,7 @@
       btn.addEventListener('click', async () => {
         playTick(760);
         const val = btn.dataset.copy;
-        try { await navigator.clipboard.writeText(val); } catch {}
+        try { await navigator.clipboard.writeText(val); } catch { }
         showToast('Copied: ' + val);
       });
     });
