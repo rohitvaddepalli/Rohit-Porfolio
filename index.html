@@ -35,8 +35,8 @@
     }
 
     html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
+      scroll-padding-top: 58px;
+      overflow-x: clip;
       max-width: 100%;
     }
 
@@ -44,7 +44,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--display);
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
@@ -80,7 +80,6 @@
       color: var(--paper);
     }
 
-    /* PRELOADER CURTAIN */
     .preloader {
       position: fixed;
       inset: 0;
@@ -117,7 +116,6 @@
 
 
 
-    /* SWISS TOP BAR */
     .topbar {
       position: fixed;
       top: 0;
@@ -236,7 +234,6 @@
       font: 600 0.68rem var(--mono);
     }
 
-    /* HERO WITH NEURAL CANVAS */
     .hero {
       position: relative;
       min-height: 100svh;
@@ -371,7 +368,6 @@
       transform: translateY(-2px);
     }
 
-    /* EDITORIAL PORTRAIT */
     .portrait-box {
       border: 1px solid var(--line-strong);
       background: var(--paper);
@@ -433,7 +429,6 @@
       color: var(--muted);
     }
 
-    /* KINETIC MARQUEE */
     .marquee {
       border-bottom: 1px solid var(--line);
       background: #111115;
@@ -477,7 +472,6 @@
       }
     }
 
-    /* SECTION SHELLS */
     .band {
       padding: 96px 4vw;
       border-bottom: 1px solid var(--line);
@@ -522,7 +516,6 @@
       font-weight: 500;
     }
 
-    /* SPLIT-SCREEN WORK INDEX (AWWWARDS STYLE) */
     .work-split {
       display: grid;
       grid-template-columns: 1fr 1.05fr;
@@ -621,7 +614,6 @@
       color: var(--bg);
     }
 
-    /* STICKY RIGHT STAGE */
     .work-stage-wrap {
       position: sticky;
       top: 86px;
@@ -728,7 +720,6 @@
       display: block;
     }
 
-    /* CAPABILITIES / STACK MATRIX (SWISS TABLE) */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -840,7 +831,6 @@
       margin-bottom: 16px;
     }
 
-    /* CREDENTIALS & EXPERIENCE */
     .edu-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -908,7 +898,6 @@
       white-space: nowrap;
     }
 
-    /* EDITORIAL CONTACT */
     .contact-band {
       background: #050507;
       color: var(--ink);
@@ -987,7 +976,6 @@
       text-transform: uppercase;
     }
 
-    /* CASE STUDY SLIDE-OVER DRAWER */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -1069,7 +1057,6 @@
       gap: 8px;
     }
 
-    /* TOAST */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1091,7 +1078,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* MOBILE NAV DRAWER */
     .mobile-nav {
       display: none;
       position: fixed;
@@ -1114,7 +1100,6 @@
       border-bottom: 1px solid var(--line);
     }
 
-    /* RESPONSIVE */
     @media (max-width: 980px) {
       .topbar-grid {
         grid-template-columns: 1fr auto;
@@ -1236,7 +1221,6 @@
 </head>
 
 <body>
-  <!-- PRELOADER -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-top">
       <span>Naga Rohit Vaddepalli</span>
@@ -1246,7 +1230,6 @@
   </div>
 
 
-  <!-- SWISS HEADER -->
   <header class="topbar">
     <div class="topbar-grid">
       <a class="brand-link" href="#top" data-cursor="TOP">
@@ -1278,7 +1261,6 @@
   </nav>
 
   <main id="top">
-    <!-- HERO -->
     <section class="hero">
       <canvas id="neural-canvas" aria-hidden="true"></canvas>
       <div class="hero-inner">
@@ -1323,7 +1305,6 @@
       </div>
     </section>
 
-    <!-- KINETIC MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-item">Python &amp; Django REST <em>×</em> React.js</div>
@@ -1337,7 +1318,6 @@
       </div>
     </div>
 
-    <!-- SPLIT-SCREEN STICKY WORK INDEX -->
     <section class="band" id="work">
       <div class="band-header">
         <div>
@@ -1350,7 +1330,6 @@
 
       <div class="work-split">
         <div class="work-index">
-          <!-- PROJECT 01 -->
           <article class="work-row active" data-project="ecom" data-cursor="INSPECT">
             <div class="work-row-top">
               <span class="work-idx">01 / FULL-STACK E-COMMERCE</span>
@@ -1373,7 +1352,6 @@
             </div>
           </article>
 
-          <!-- PROJECT 02 -->
           <article class="work-row" data-project="rag" data-cursor="INSPECT">
             <div class="work-row-top">
               <span class="work-idx">02 / APPLIED AI &amp; RAG</span>
@@ -1396,7 +1374,6 @@
             </div>
           </article>
 
-          <!-- PROJECT 03 -->
           <article class="work-row" data-project="aimers" data-cursor="INSPECT">
             <div class="work-row-top">
               <span class="work-idx">03 / AI/ML INTERNSHIP @ AIMERS</span>
@@ -1417,11 +1394,9 @@
           </article>
         </div>
 
-        <!-- STICKY STAGE (POPUP ON MOBILE <=980PX) -->
         <div class="work-stage-wrap" id="work-stage-wrap">
           <div class="work-stage">
             <button class="stage-mobile-close" id="stage-mobile-close" type="button">Close ✕</button>
-            <!-- STAGE 1: ECOM -->
             <div class="stage-panel active" data-stage="ecom">
               <div class="stage-head">
                 <span>STAGE 01 // E-COMMERCE ARCHITECTURE</span>
@@ -1455,7 +1430,6 @@
               </div>
             </div>
 
-            <!-- STAGE 2: RAG -->
             <div class="stage-panel" data-stage="rag">
               <div class="stage-head">
                 <span>STAGE 02 // RAG RETRIEVAL PIPELINE</span>
@@ -1475,8 +1449,10 @@
               <div class="stage-subview" data-subview-group="rag" data-subview="cite">
                 <div class="stage-code">
                   {<br>
-                  &nbsp;&nbsp;<span class="c-blue">"answer"</span>: <span class="c-green">"Stock validation runs before order commit."</span>,<br>
-                  &nbsp;&nbsp;<span class="c-blue">"source_pages"</span>: [<span class="c-accent">12</span>, <span class="c-accent">14</span>],<br>
+                  &nbsp;&nbsp;<span class="c-blue">"question"</span>: <span class="c-green">"How are rate limits enforced per tenant?"</span>,<br>
+                  &nbsp;&nbsp;<span class="c-blue">"answer"</span>: <span class="c-green">"Token buckets reset every 60s via sliding window keys."</span>,<br>
+                  &nbsp;&nbsp;<span class="c-blue">"source_pages"</span>: [<span class="c-accent">42</span>, <span class="c-accent">43</span>],<br>
+                  &nbsp;&nbsp;<span class="c-blue">"top_similarity"</span>: <span class="c-accent">0.84</span>,<br>
                   &nbsp;&nbsp;<span class="c-blue">"grounded"</span>: true<br>
                   }
                 </div>
@@ -1486,7 +1462,6 @@
               </div>
             </div>
 
-            <!-- STAGE 3: AIMERS -->
             <div class="stage-panel" data-stage="aimers">
               <div class="stage-head">
                 <span>STAGE 03 // AIMERS AI/ML INTERNSHIP</span>
@@ -1506,7 +1481,6 @@
       </div>
     </section>
 
-    <!-- SWISS TECHNICAL MATRIX -->
     <section class="band" id="stack">
       <div class="band-header">
         <div>
@@ -1591,7 +1565,6 @@
       </div>
     </section>
 
-    <!-- CREDENTIALS -->
     <section class="band" id="credentials">
       <div class="band-header">
         <div>
@@ -1650,7 +1623,6 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section class="contact-band" id="contact">
       <div class="contact-grid">
         <div>
@@ -1688,7 +1660,6 @@
     </section>
   </main>
 
-  <!-- CASE STUDY SLIDE-OVER DRAWER -->
   <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="drawer">
       <div class="drawer-head">
@@ -1705,7 +1676,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
   <script>
-    // Preloader counter
     const preloader = document.getElementById('preloader');
     const preCount = document.getElementById('preloader-count');
     let pct = 0;
@@ -1721,7 +1691,6 @@
       }
     }, 45);
 
-    // Live IST Clock
     const istClock = document.getElementById('ist-clock');
     function updateClock() {
       try {
@@ -1736,7 +1705,6 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // Web Audio micro-clicks (opt-in)
     let soundOn = false;
     let audioCtx = null;
     const soundBtn = document.getElementById('sound-btn');
@@ -1763,7 +1731,6 @@
       if (soundOn) playTick(720);
     });
 
-    // Mouse coordinates + hover sound feedback
     const coords = document.getElementById('cursor-coords');
     let mx = window.innerWidth / 2, my = window.innerHeight / 2;
 
@@ -1779,7 +1746,6 @@
       el.addEventListener('mouseenter', () => playTick(480));
     });
 
-    // Interactive Neural Constellation Canvas in Hero
     const canvas = document.getElementById('neural-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -1842,7 +1808,6 @@
     }
     drawNeural();
 
-    // Split-Screen Work Index -> Sticky Stage sync (Popup on mobile <= 980px)
     const workRows = document.querySelectorAll('.work-row');
     const stagePanels = document.querySelectorAll('.stage-panel');
     const workStageWrap = document.getElementById('work-stage-wrap');
@@ -1879,7 +1844,6 @@
       if (e.key === 'Escape' && workStageWrap.classList.contains('mobile-open')) closeMobileStage();
     });
 
-    // Stage subtabs
     document.querySelectorAll('.stage-subtab').forEach(tab => {
       tab.addEventListener('click', () => {
         playTick(620);
@@ -1893,7 +1857,6 @@
       });
     });
 
-    // Stack matrix filter
     const filterPills = document.querySelectorAll('.filter-pill');
     const matrixCells = document.querySelectorAll('.matrix-cell');
     filterPills.forEach(pill => {
@@ -1906,13 +1869,76 @@
       });
     });
 
-    // Mobile menu
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');
     mobileBtn.addEventListener('click', () => mobileNav.classList.toggle('open'));
     mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
 
-    // Copy + Toast
+    let scrollAnimId = null;
+    const scroller = document.scrollingElement || document.documentElement;
+
+    function cancelScrollAnim() {
+      if (scrollAnimId !== null) {
+        cancelAnimationFrame(scrollAnimId);
+        scrollAnimId = null;
+      }
+    }
+    window.addEventListener('wheel', cancelScrollAnim, { passive: true });
+    window.addEventListener('touchstart', cancelScrollAnim, { passive: true });
+
+    function smoothScrollTo(targetY) {
+      cancelScrollAnim();
+      const startY = scroller.scrollTop || window.scrollY || 0;
+      const maxY = Math.max(0, scroller.scrollHeight - window.innerHeight);
+      const destY = Math.min(Math.max(0, targetY), maxY);
+      const distance = destY - startY;
+      if (Math.abs(distance) < 2) return;
+
+      const duration = Math.min(1000, Math.max(600, Math.abs(distance) * 0.45));
+      const startTime = performance.now();
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const nextY = startY + distance * easeInOutCubic(progress);
+        scroller.scrollTop = nextY;
+        window.scrollTo(0, nextY);
+        if (progress < 1) {
+          scrollAnimId = requestAnimationFrame(step);
+        } else {
+          scrollAnimId = null;
+        }
+      }
+      scrollAnimId = requestAnimationFrame(step);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const target = hash === '#top' ? document.body : document.querySelector(hash);
+        if (!target) return;
+
+        e.preventDefault();
+        playTick(560);
+        mobileNav.classList.remove('open');
+
+        const topbar = document.querySelector('.topbar');
+        const headerOffset = topbar ? topbar.offsetHeight : 58;
+        const currentScroll = scroller.scrollTop || window.scrollY || 0;
+        const targetY = hash === '#top'
+          ? 0
+          : target.getBoundingClientRect().top + currentScroll - headerOffset;
+
+        smoothScrollTo(targetY);
+        try { history.pushState(null, '', hash); } catch {}
+      });
+    });
+
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(msg) {
@@ -1930,7 +1956,6 @@
       });
     });
 
-    // Case Study Drawer
     const drawerData = {
       ecom: {
         kicker: '01 / Full-Stack E-Commerce Platform',
